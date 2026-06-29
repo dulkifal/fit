@@ -97,7 +97,7 @@ fun StatsScreen(viewModel: SharedViewModel) {
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // Body Fat Trend card
+        // Body Fat Tracker card
         Card(
             modifier = Modifier
                 .fillMaxWidth()
@@ -116,7 +116,7 @@ fun StatsScreen(viewModel: SharedViewModel) {
                 ) {
                     Column {
                         Text(
-                            text = "BODY FAT TREND",
+                            text = "BODY FAT TRACKER",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             letterSpacing = 1.sp
@@ -132,7 +132,7 @@ fun StatsScreen(viewModel: SharedViewModel) {
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "Logged recently",
+                                text = "Current level",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 fontSize = 12.sp
@@ -151,7 +151,18 @@ fun StatsScreen(viewModel: SharedViewModel) {
                     }
                 }
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(8.dp))
+                
+                // Explanatory note
+                Text(
+                    text = "This chart tracks your body fat percentage over time. Log new measurements by tapping ➕ to see your progress trend.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 11.sp,
+                    lineHeight = 15.sp
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
 
                 // Custom Line Chart rendering
                 LineChart(
@@ -171,7 +182,7 @@ fun StatsScreen(viewModel: SharedViewModel) {
                     val count = pointsList.size
                     for (i in 1..count) {
                         Text(
-                            text = "LOG $i",
+                            text = "Entry $i",
                             style = MaterialTheme.typography.labelMedium,
                             fontSize = 9.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -300,7 +311,7 @@ fun StatsScreen(viewModel: SharedViewModel) {
                     )
                 }
                 Spacer(modifier = Modifier.height(16.dp))
-                ConsistencyHeatmap(modifier = Modifier.fillMaxWidth())
+                ConsistencyHeatmap(completedDates = viewModel.completedWorkoutDates.toList(), modifier = Modifier.fillMaxWidth())
                 Spacer(modifier = Modifier.height(8.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),

@@ -13,22 +13,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import java.time.LocalDate
 
 @Composable
 fun ConsistencyHeatmap(
+    completedDates: List<String>,
     modifier: Modifier = Modifier,
     columns: Int = 7,
     rows: Int = 5,
     activeColor: Color = Color(0xFF00F0FF),
     inactiveColor: Color = Color(0xFF333536)
 ) {
-    val intensities = listOf(
-        inactiveColor,
-        activeColor.copy(alpha = 0.2f),
-        activeColor.copy(alpha = 0.4f),
-        activeColor.copy(alpha = 0.7f),
-        activeColor
-    )
+    val totalCells = rows * columns
+    val today = LocalDate.now()
 
     Column(
         modifier = modifier,
@@ -40,10 +37,17 @@ fun ConsistencyHeatmap(
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 for (c in 0 until columns) {
-                    val index = r * columns + c
-                    // Static deterministic indexing for visual consistency
-                    val intensityIndex = (index * 17 + 3) % intensities.size
-                    val cellColor = intensities[intensityIndex]
+                    val cellIndex = r * columns + c
+                    
+                    // Calculate target date for this cell:
+                    // The last cell (cellIndex = totalCells - 1) is today.
+                    // The first cell (cellIndex = 0) is (totalCells - 1) days ago.
+                    val daysAgo = (totalCells - 1) - cellIndex
+                    val cellDate = today.minusDays(daysAgo.toLong())
+                    val cellDateStr = cellDate.toString()
+
+                    val isWorkoutCompleted = completedDates.contains(cellDateStr)
+                    val cellColor = if (isWorkoutCompleted) activeColor else inactiveColor
 
                     Box(
                         modifier = Modifier
@@ -57,3 +61,4 @@ fun ConsistencyHeatmap(
         }
     }
 }
+
